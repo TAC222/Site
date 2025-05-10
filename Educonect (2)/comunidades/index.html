@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Comunidades</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f8f9fa;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            height: 100vh; /* Garante que a altura da tela seja preenchida */
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode {
+            background-color: #333;
+            color: #f8f9fa;
+        }
+
+        .top-bar {
+            background-color: #007bff;
+            color: #fff;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .top-bar.dark-mode {
+            background-color: #222;
+        }
+
+        .top-bar .left-icons,
+        .top-bar .right-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .top-bar button {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .top-bar.dark-mode button {
+            color: #ccc;
+        }
+
+        .top-bar h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .community-content {
+            flex-grow: 1; /* Ocupa o espaço restante */
+            padding: 20px;
+            overflow-y: auto; /* Permite rolagem se o conteúdo for extenso */
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 colunas */
+            gap: 15px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .community-content.dark-mode {
+            background-color: #333;
+            color: #f8f9fa;
+        }
+
+        .community-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: calc(3 * (100vw / 2) / 2 - 15px); /* Aproximação para altura 3 (relativa à largura) */
+            transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .community-card.dark-mode {
+            background-color: #444;
+            color: #eee;
+            box-shadow: 0 2px 4px rgba(255, 255, 255, 0.1);
+        }
+
+        @media (min-width: 600px) {
+            .community-card {
+                height: calc(3 * (100% / 2) / 2 - 15px); /* Altura relativa à largura em telas maiores */
+            }
+        }
+
+        .community-card img {
+            max-width: 80%;
+            max-height: 60%;
+            object-fit: contain;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+
+        .community-card h3 {
+            margin-top: 0;
+            font-size: 18px;
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .community-card.dark-mode h3 {
+            color: #eee;
+        }
+
+        .community-card p {
+            color: #555;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .community-card.dark-mode p {
+            color: #ccc;
+        }
+
+        .bottom-navigation {
+            background-color: #f0f0f0;
+            padding: 10px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #ddd;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .bottom-navigation.dark-mode {
+            background-color: #222;
+            border-top: 1px solid #555;
+        }
+
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            color: #555;
+            flex-grow: 1; /* Distribui o espaço igualmente */
+            padding: 8px 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #007bff;
+        }
+
+        .nav-item.dark-mode {
+            color: #ccc;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .nav-item.active {
+            color: #007bff;
+        }
+
+        .nav-item.dark-mode.active {
+            color: #66b3ff;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="left-icons">
+            <button onclick="window.location.href='/configuracoes'"><i class="fas fa-cog"></i></button>
+            <button onclick="window.location.href='/inicio'"><i class="fas fa-home"></i></button>
+        </div>
+        <h1>Comunidades</h1>
+        <div class="right-icons">
+            <button onclick="window.location.href='/perfil'"><i class="fas fa-user-circle"></i></button>
+            <button onclick="window.location.href='/criar-comunidade'"><i class="fas fa-plus-circle"></i></button>
+            <button onclick="toggleDarkMode()"><i class="fas fa-moon"></i></button>
+        </div>
+    </div>
+
+    <div class="community-content">
+        <div class="community-card" onclick="window.location.href='/comunidade/turma-12a'">
+            <img src="https://via.placeholder.com/150/abcdef/ffffff?Text=12A" alt="Turma 12A">
+            <h3>Turma 12A</h3>
+            <p>Discussões e materiais da nossa turma.</p>
+        </div>
+        <div class="community-card" onclick="window.location.href='/comunidade/grupo-biologia'">
+            <img src="https://via.placeholder.com/150/fedcba/ffffff?Text=Bio" alt="Grupo de Biologia">
+            <h3>Grupo de Biologia</h3>
+            <p>Para os amantes da biologia!</p>
+        </div>
+        <div class="community-card" onclick="window.location.href='/comunidade/clube-leitura'">
+            <img src="https://via.placeholder.com/150/aabbcc/ffffff?Text=Livros" alt="Clube de Leitura">
+            <h3>Clube de Leitura</h3>
+            <p>Compartilhe suas leituras e ideias.</p>
+        </div>
+        <div class="community-card" onclick="window.location.href='/comunidade/ajuda-matematica'">
+            <img src="https://via.placeholder.com/150/ccbbaa/ffffff?Text=Math" alt="Ajuda em Matemática">
+            <h3>Ajuda em Matemática</h3>
+            <p>Tire suas dúvidas de matemática.</p>
+        </div>
+        <div class="community-card" onclick="window.location.href='/comunidade/eventos-escolares'">
+            <img src="https://via.placeholder.com/150/ddeeff/ffffff?Text=Eventos" alt="Eventos Escolares">
+            <h3>Eventos Escolares</h3>
+            <p>Fique por dentro dos eventos da escola.</p>
+        </div>
+        <div class="community-card" onclick="window.location.href='/comunidade/projetos-ciencia'">
+            <img src="https://via.placeholder.com/150/eeffdd/ffffff?Text=Ciência" alt="Projetos de Ciência">
+            <h3>Projetos de Ciência</h3>
+            <p>Colabore em projetos científicos.</p>
+        </div>
+    </div>
+
+    <nav class="bottom-navigation">
+        <div class="nav-item" onclick="window.location.href='/forum'">
+            <i class="fas fa-comments"></i> <span>Fórum</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/exploracao'">
+            <i class="fas fa-compass"></i> <span>Exploração</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/chat'">
+            <i class="fas fa-envelope"></i> <span>Chat</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/aulas'">
+            <i class="fas fa-book"></i> <span>Aulas</span>
+        </div>
+        <div class="nav-item active" onclick="window.location.href='/comunidade'">
+            <i class="fas fa-users"></i> <span>Comunidade</span>
+        </div>
+    </nav>
+
+    <script>
+        let darkMode = localStorage.getItem('darkMode') === 'enabled';
+
+        function enableDarkMode() {
+            document.body.classList.add('dark-mode');
+            document.querySelectorAll('.top-bar').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.community-content').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.community-card').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.community-card h3').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.community-card p').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.bottom-navigation').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.add('dark-mode'));
+            localStorage.setItem('darkMode', 'enabled');
+        }
+
+        function disableDarkMode() {
+            document.body.classList.remove('dark-mode');
+            document.querySelectorAll('.top-bar').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.community-content').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.community-card').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.community-card h3').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.community-card p').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.bottom-navigation').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('dark-mode'));
+            localStorage.setItem('darkMode', null);
+        }
+
+        if (darkMode) {
+            enableDarkMode();
+        }
+
+        function toggleDarkMode() {
+            darkMode = !darkMode;
+            if (darkMode) {
+                enableDarkMode();
+            } else {
+                disableDarkMode();
+            }
+        }
+    </script>
+</body>
+</html>

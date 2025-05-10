@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Configurações</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f8f9fa;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode {
+            background-color: #333;
+            color: #f8f9fa;
+        }
+
+        .top-bar {
+            background-color: #007bff;
+            color: #fff;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .top-bar.dark-mode {
+            background-color: #222;
+        }
+
+        .top-bar .left-icons,
+        .top-bar .right-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .top-bar button {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .top-bar.dark-mode button {
+            color: #ccc;
+        }
+
+        .top-bar h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .settings-content {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .settings-content.dark-mode {
+            background-color: #333;
+            color: #f8f9fa;
+        }
+
+        .setting-item {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .settings-content.dark-mode .setting-item {
+            background-color: #444;
+            color: #eee;
+            box-shadow: 0 1px 2px rgba(255, 255, 255, 0.1);
+        }
+
+        .setting-item label {
+            font-weight: bold;
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .settings-content.dark-mode .setting-item label {
+            color: #eee;
+        }
+
+        .setting-item input[type="checkbox"] {
+            width: 40px;
+            height: 20px;
+            -webkit-appearance: none;
+            background-color: #ccc;
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            outline: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .setting-item input[type="checkbox"]:checked {
+            background-color: #007bff;
+        }
+
+        .setting-item input[type="checkbox"]::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #fff;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .setting-item input[type="checkbox"]:checked::before {
+            transform: translateX(20px);
+        }
+
+        .setting-item select {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+            color: #555;
+            background-color: #fff;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .settings-content.dark-mode .setting-item select {
+            background-color: #555;
+            color: #eee;
+            border-color: #777;
+        }
+
+        .setting-item select option {
+            background-color: #fff;
+            color: #333;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .settings-content.dark-mode .setting-item select option {
+            background-color: #444;
+            color: #eee;
+        }
+
+        .setting-item span {
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .settings-content.dark-mode .setting-item span {
+            color: #eee;
+        }
+
+        .setting-info {
+            color: #555;
+            transition: color 0.3s ease;
+        }
+
+        .settings-content.dark-mode .setting-info {
+            color: #ccc;
+        }
+
+        .bottom-navigation {
+            background-color: #f0f0f0;
+            padding: 10px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #ddd;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .bottom-navigation.dark-mode {
+            background-color: #222;
+            border-top: 1px solid #555;
+        }
+
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            color: #555;
+            flex-grow: 1;
+            padding: 8px 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #007bff;
+        }
+
+        .nav-item.dark-mode {
+            color: #ccc;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .nav-item.active {
+            color: #007bff;
+        }
+
+        .nav-item.dark-mode.active {
+            color: #66b3ff;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="left-icons">
+            <button onclick="window.history.back()"><i class="fas fa-arrow-left"></i></button>
+            <button onclick="toggleDarkMode()"><i class="fas fa-moon"></i></button>
+        </div>
+        <h1>Configurações</h1>
+        <div class="right-icons">
+        </div>
+    </div>
+
+    <div class="settings-content">
+        <div class="setting-item">
+            <label for="theme-switch">Tema Escuro</label>
+            <input type="checkbox" id="theme-switch">
+        </div>
+
+        <div class="setting-item">
+            <label for="initial-screen">Tela Inicial</label>
+            <select id="initial-screen">
+                <option value="/inicio">Início</option>
+                <option value="/forum">Fórum</option>
+                <option value="/exploracao">Exploração</option>
+                <option value="/chat">Chat</option>
+                <option value="/aulas">Aulas</option>
+                <option value="/comunidade">Comunidade</option>
+            </select>
+        </div>
+
+        <div class="setting-item">
+            <span>Versão do Aplicativo</span>
+            <span class="setting-info">1.0.0</span>
+        </div>
+
+        <div class="setting-item" onclick="window.location.href='/legal/privacidade'">
+            <span>Privacidade Legal</span>
+            <i class="fas fa-chevron-right"></i>
+        </div>
+
+        <div class="setting-item" onclick="window.location.href='/legal/termos'">
+            <span>Termos e Condições</span>
+            <i class="fas fa-chevron-right"></i>
+        </div>
+
+        <div class="setting-item">
+            <span>Criado por</span>
+            <span class="setting-info">VisionApp</span>
+        </div>
+    </div>
+
+    <nav class="bottom-navigation">
+        <div class="nav-item" onclick="window.location.href='/forum'">
+            <i class="fas fa-comments"></i> <span>Fórum</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/exploracao'">
+            <i class="fas fa-compass"></i> <span>Exploração</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/chat'">
+            <i class="fas fa-envelope"></i> <span>Chat</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/aulas'">
+            <i class="fas fa-book"></i> <span>Aulas</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/perfil'">
+            <i class="fas fa-user"></i> <span>Perfil</span>
+        </div>
+    </nav>
+
+    <script>
+        let darkMode = localStorage.getItem('darkMode') === 'enabled';
+        const body = document.body;
+        const themeSwitch = document.getElementById('theme-switch');
+
+        function enableDarkMode() {
+            body.classList.add('dark-mode');
+            document.querySelectorAll('.top-bar').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.settings-content').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.setting-item').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.setting-item label').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.setting-item select').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.setting-item option').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.setting-item span').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.setting-info').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.bottom-navigation').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.add('dark-mode'));
+            localStorage.setItem('darkMode', 'enabled');
+        }
+
+        function disableDarkMode() {
+            body.classList.remove('dark-mode');
+            document.querySelectorAll('.top-bar').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.settings-content').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.setting-item').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.setting-item label').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.setting-item select').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.setting-item option').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.setting-item span').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.setting-info').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.bottom-navigation').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('dark-mode'));
+            localStorage.setItem('darkMode', null);
+        }
+
+        if (darkMode) {
+            enableDarkMode();
+            themeSwitch.checked = true;
+        }
+
+        function toggleDarkMode() {
+            darkMode = !darkMode;
+            if (darkMode) {
+                enableDarkMode();
+            } else {
+                disableDarkMode();
+            }
+        }
+
+        themeSwitch.addEventListener('change', function() {
+            toggleDarkMode();
+        });
+
+        const initialScreenSelect = document.getElementById('initial-screen');
+        const savedInitialScreen = localStorage.getItem('initialScreen');
+        if (savedInitialScreen) {
+            initialScreenSelect.value = savedInitialScreen;
+        }
+
+        initialScreenSelect.addEventListener('change', function() {
+            localStorage.setItem('initialScreen', this.value);
+            console.log('Tela inicial definida para:', this.value);
+            // Aqui você pode adicionar a lógica para realmente navegar para a tela inicial salva
+        });
+    </script>
+</body>
+</html>

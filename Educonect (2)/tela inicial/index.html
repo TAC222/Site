@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f8f9fa;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode {
+            background-color: #333;
+            color: #f8f9fa;
+        }
+
+        .top-bar {
+            background-color: #007bff;
+            color: #fff;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .top-bar.dark-mode {
+            background-color: #222;
+        }
+
+        .top-bar .left-icons,
+        .top-bar .right-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .top-bar button {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .top-bar.dark-mode button {
+            color: #ccc;
+        }
+
+        .top-bar h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .secondary-bar {
+            background-color: #e9ecef;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            transition: background-color 0.3s ease;
+        }
+
+        .secondary-bar.dark-mode {
+            background-color: #444;
+        }
+
+        .secondary-bar button {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #555;
+            padding: 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .secondary-bar.dark-mode button {
+            color: #eee;
+        }
+
+        .secondary-bar button span {
+            font-size: 12px;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 20px;
+            text-align: center;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .main-content.dark-mode {
+            background-color: #333;
+            color: #f8f9fa;
+        }
+
+        .recommendation-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            text-align: center;
+            transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .recommendation-card.dark-mode {
+            background-color: #444;
+            color: #eee;
+            box-shadow: 0 2px 4px rgba(255, 255, 255, 0.1);
+        }
+
+        .recommendation-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .recommendation-card p {
+            color: #555;
+            transition: color 0.3s ease;
+        }
+
+        .recommendation-card.dark-mode p {
+            color: #ccc;
+        }
+
+        .bottom-navigation {
+            background-color: #f0f0f0;
+            padding: 10px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #ddd;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .bottom-navigation.dark-mode {
+            background-color: #222;
+            border-color: #555;
+        }
+
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            color: #555;
+            flex-grow: 1;
+            padding: 8px 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #007bff;
+        }
+
+        .nav-item.dark-mode {
+            color: #ccc;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="left-icons">
+            <button onclick="toggleDarkMode()"><i class="fas fa-moon"></i></button>
+            <button onclick="window.location.href='/inicio'"><i class="fas fa-home"></i></button>
+        </div>
+        <h1>EC</h1>
+        <div class="right-icons">
+            <button onclick="window.location.href='/perfil'"><i class="fas fa-user-circle"></i></button>
+            <button onclick="window.location.href='/notificacoes'"><i class="fas fa-bell"></i></button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <h2>Descubra Conteúdos Incríveis</h2>
+        <div class="recommendation-card" onclick="window.location.href='/conteudo-1'">
+            <img src="https://i.imgur.com/Ye1qC5o.jpeg" alt="Aventura de Aprender">
+            <p>Aprender é uma aventura melhor quando estamos juntos. Explore conteúdos e cresça com sua turma!</p>
+        </div>
+        <div class="recommendation-card" onclick="window.location.href='/conteudo-2'">
+            <img src="https://i.imgur.com/AcUnLe4.jpeg" alt="Poder do Conhecimento">
+            <p>Descubra o poder do conhecimento com aulas dinâmicas e professores apaixonados pelo que ensinam.</p>
+        </div>
+        <div class="recommendation-card" onclick="window.location.href='/conteudo-3'">
+            <img src="https://i.imgur.com/RvxOkBE.jpeg" alt="Amizades e Ideias">
+            <p>A escola é mais do que aulas: é o lugar onde amizades e ideias florescem.</p>
+        </div>
+        <div class="recommendation-card" onclick="window.location.href='/conteudo-4'">
+            <img src="https://i.imgur.com/iZUPhJK.jpeg" alt="Mundo de Descobertas">
+            <p>Mergulhe em um mundo de descobertas. Sua próxima grande ideia pode estar na próxima página.</p>
+        </div>
+        <div class="recommendation-card" onclick="window.location.href='/conteudo-5'">
+            <img src="https://i.imgur.com/A25QYOs.jpeg" alt="Novidades da Escola">
+            <p>Fique por dentro das novidades da escola com atualizações em tempo real e conteúdos exclusivos.</p>
+        </div>
+    </div>
+
+    <nav class="bottom-navigation">
+        <div class="nav-item active" onclick="window.location.href='/inicio'">
+            <i class="fas fa-home"></i> <span>Início</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/forum'">
+            <i class="fas fa-comments"></i> <span>Fórum</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/exploracao'">
+            <i class="fas fa-compass"></i> <span>Exploração</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/chat'">
+            <i class="fas fa-envelope"></i> <span>Chat</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/perfil'">
+            <i class="fas fa-user"></i> <span>Perfil</span>
+        </div>
+    </nav>
+
+    <script>
+        let darkMode = localStorage.getItem('darkMode') === 'enabled';
+
+        function enableDarkMode() {
+            document.body.classList.add('dark-mode');
+            document.querySelectorAll('.top-bar').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.secondary-bar').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.main-content').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.recommendation-card').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.bottom-navigation').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.add('dark-mode'));
+            localStorage.setItem('darkMode', 'enabled');
+        }
+
+        function disableDarkMode() {
+            document.body.classList.remove('dark-mode');
+            document.querySelectorAll('.top-bar').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.secondary-bar').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.main-content').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.recommendation-card').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.bottom-navigation').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('dark-mode'));
+            localStorage.setItem('darkMode', null);
+        }
+
+        if (darkMode) {
+            enableDarkMode();
+        }
+
+        function toggleDarkMode() {
+            darkMode = !darkMode;
+            if (darkMode) {
+                enableDarkMode();
+            } else {
+                disableDarkMode();
+            }
+        }
+    </script>
+</body>
+</html>

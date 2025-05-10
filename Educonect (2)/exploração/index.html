@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Exploração</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f8f9fa;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode {
+            background-color: #333;
+            color: #f8f9fa;
+        }
+
+        .top-bar {
+            background-color: #007bff;
+            color: #fff;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .top-bar.dark-mode {
+            background-color: #222;
+        }
+
+        .top-bar .left-icons,
+        .top-bar .right-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .top-bar button {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .top-bar.dark-mode button {
+            color: #ccc;
+        }
+
+        .top-bar h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .exploration-content {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .exploration-content.dark-mode {
+            background-color: #333;
+            color: #f8f9fa;
+        }
+
+        .search-bar {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .search-bar.dark-mode {
+            background-color: #444;
+            box-shadow: 0 1px 2px rgba(255, 255, 255, 0.1);
+        }
+
+        .search-bar input[type="text"] {
+            border: none;
+            flex-grow: 1;
+            padding: 10px;
+            font-size: 16px;
+            outline: none;
+            color: #333;
+            background-color: transparent;
+            transition: color 0.3s ease, background-color 0.3s ease;
+        }
+
+        .search-bar.dark-mode input[type="text"] {
+            color: #eee;
+            background-color: transparent;
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            color: #007bff;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .search-bar.dark-mode button {
+            color: #66b3ff;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .section-title.dark-mode {
+            color: #eee;
+        }
+
+        .search-history, .trending-searches {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            margin-bottom: 20px;
+            transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .search-history.dark-mode, .trending-searches.dark-mode {
+            background-color: #444;
+            color: #eee;
+            box-shadow: 0 1px 2px rgba(255, 255, 255, 0.1);
+        }
+
+        .search-history ul, .trending-searches ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .search-history li, .trending-searches li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-history.dark-mode li, .trending-searches.dark-mode li {
+            border-bottom: 1px solid #777;
+        }
+
+        .search-history li:last-child, .trending-searches li:last-child {
+            border-bottom: none;
+        }
+
+        .search-history li a, .trending-searches li a {
+            text-decoration: none;
+            color: #007bff;
+            transition: color 0.3s ease;
+        }
+
+        .search-history.dark-mode li a, .trending-searches.dark-mode li a {
+            color: #66b3ff;
+        }
+
+        .bottom-navigation {
+            background-color: #f0f0f0;
+            padding: 10px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #ddd;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .bottom-navigation.dark-mode {
+            background-color: #222;
+            border-color: #555;
+        }
+
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            color: #555;
+            flex-grow: 1;
+            padding: 8px 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #007bff;
+        }
+
+        .nav-item.dark-mode {
+            color: #ccc;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .nav-item.active {
+            color: #007bff;
+        }
+
+        .nav-item.dark-mode.active {
+            color: #66b3ff;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="left-icons">
+            <button onclick="window.location.href='/inicio'"><i class="fas fa-home"></i></button>
+            <button onclick="toggleDarkMode()"><i class="fas fa-moon"></i></button>
+        </div>
+        <h1>Exploração</h1>
+        <div class="right-icons">
+            <button onclick="window.location.href='/notificacoes'"><i class="fas fa-bell"></i></button>
+        </div>
+    </div>
+
+    <div class="exploration-content">
+        <div class="search-bar">
+            <input type="text" placeholder="Pesquisar conteúdo...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="search-history">
+            <h2 class="section-title">Suas Últimas Pesquisas</h2>
+            <ul>
+                <li><a href="/search-results?q=matemática básica">Matemática Básica</a></li>
+                <li><a href="/search-results?q=história de moçambique século xx">História de Moçambique Século XX</a></li>
+                <li><a href="/search-results?q=dicas de programação">Dicas de Programação</a></li>
+                <li><a href="/search-results?q=artes visuais">Artes Visuais</a></li>
+                <li><a href="/search-results?q=ecologia e meio ambiente">Ecologia e Meio Ambiente</a></li>
+            </ul>
+        </div>
+
+        <div class="trending-searches">
+            <h2 class="section-title">Pesquisas Populares da Semana</h2>
+            <ul>
+                <li><a href="/search-results?q=exames nacionais 2024">Exames Nacionais 2024</a></li>
+                <li><a href="/search-results?q=melhores universidades moçambique">Melhores Universidades Moçambique</a></li>
+                <li><a href="/search-results?q=como fazer um resumo">Como Fazer um Resumo</a></li>
+                <li><a href="/search-results?q=cultura de maputo">Cultura de Maputo</a></li>
+                <li><a href="/search-results?q=física quântica para iniciantes">Física Quântica para Iniciantes</a></li>
+                <li><a href="/search-results?q=receitas saudáveis">Receitas Saudáveis</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <nav class="bottom-navigation">
+        <div class="nav-item" onclick="window.location.href='/forum'">
+            <i class="fas fa-comments"></i> <span>Fórum</span>
+        </div>
+        <div class="nav-item active" onclick="window.location.href='/exploracao'">
+            <i class="fas fa-compass"></i> <span>Exploração</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/chat'">
+            <i class="fas fa-envelope"></i> <span>Chat</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/aulas'">
+            <i class="fas fa-book"></i> <span>Aulas</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/perfil'">
+            <i class="fas fa-user"></i> <span>Perfil</span>
+        </div>
+    </nav>
+
+    <script>
+        let darkMode = localStorage.getItem('darkMode') === 'enabled';
+
+        function enableDarkMode() {
+            document.body.classList.add('dark-mode');
+            document.querySelectorAll('.top-bar').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.exploration-content').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.search-bar').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.search-bar input[type="text"]').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.search-bar button').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.section-title').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.search-history').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.trending-searches').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.search-history li').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.trending-searches li').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.search-history li a').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.trending-searches li a').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.bottom-navigation').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.add('dark-mode'));
+            localStorage.setItem('darkMode', 'enabled');
+        }
+
+        function disableDarkMode() {
+            document.body.classList.remove('dark-mode');
+            document.querySelectorAll('.top-bar').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.exploration-content').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.search-bar').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.search-bar input[type="text"]').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.search-bar button').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.section-title').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.search-history').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.trending-searches').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.search-history li').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.trending-searches li').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.search-history li a').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.trending-searches li a').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.bottom-navigation').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('dark-mode'));
+            localStorage.setItem('darkMode', null);
+        }
+
+        if (darkMode) {
+            enableDarkMode();
+        }
+
+        function toggleDarkMode() {
+            darkMode = !darkMode;
+            if (darkMode) {
+                enableDarkMode();
+            } else {
+                disableDarkMode();
+            }
+        }
+
+        const searchBar = document.querySelector('.search-bar input[type="text"]');
+        const searchButton = document.querySelector('.search-bar button');
+
+        searchButton.addEventListener('click', function() {
+            const query = searchBar.value.trim();
+            if (query) {
+                window.location.href = '/search-results?q=' + encodeURIComponent(query);
+            } else {
+                alert('Por favor, digite algo para pesquisar.');
+            }
+        });
+
+        searchBar.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                searchButton.click();
+            }
+        });
+
+        // Em um aplicativo real, você buscaria e exibiria as últimas pesquisas do usuário
+        // e as pesquisas mais feitas da semana dinamicamente do seu backend.
+    </script>
+</body>
+</html>

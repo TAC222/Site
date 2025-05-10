@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Fórum</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f8f9fa;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease; /* Transição suave para a mudança de tema */
+        }
+
+        /* Estilos para o modo noturno */
+        body.dark-mode {
+            background-color: #333;
+            color: #f8f9fa;
+        }
+
+        .top-bar {
+            background-color: #007bff;
+            color: #fff;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .top-bar.dark-mode {
+            background-color: #222;
+        }
+
+        .top-bar button {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .top-bar.dark-mode button {
+            color: #ccc;
+        }
+
+        .top-bar h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .forum-content {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background-color: #fff; /* Fundo para o conteúdo no modo claro */
+            color: #333;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+            margin: 10px; /* Adiciona margem ao redor do conteúdo */
+        }
+
+        .forum-content.dark-mode {
+            background-color: #444;
+            color: #eee;
+            box-shadow: 0 2px 4px rgba(255, 255, 255, 0.1);
+        }
+
+        .forum-suggestion {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .forum-suggestion.dark-mode {
+            background-color: #555;
+            color: #eee;
+            box-shadow: 0 2px 4px rgba(255, 255, 255, 0.1);
+        }
+
+        .forum-suggestion img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .forum-suggestion p {
+            color: #555;
+            transition: color 0.3s ease;
+        }
+
+        .forum-suggestion.dark-mode p {
+            color: #ccc;
+        }
+
+        .bottom-navigation {
+            background-color: #f0f0f0;
+            padding: 10px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #ddd;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .bottom-navigation.dark-mode {
+            background-color: #222;
+            border-color: #555;
+        }
+
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            color: #555;
+            flex-grow: 1;
+            padding: 8px 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #007bff;
+        }
+
+        .nav-item.dark-mode {
+            color: #ccc;
+        }
+
+        .nav-item.active {
+            color: #007bff;
+        }
+
+        .nav-item.dark-mode.active {
+            color: #66b3ff;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .forum-content h2,
+        .forum-content p,
+        .forum-content h3,
+        .forum-content ul li a,
+        .forum-content button {
+            transition: color 0.3s ease;
+        }
+
+        .forum-content.dark-mode h2,
+        .forum-content.dark-mode p,
+        .forum-content.dark-mode h3,
+        .forum-content.dark-mode ul li a,
+        .forum-content.dark-mode button {
+            color: #eee;
+        }
+
+        .forum-content ul {
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+            transition: border-color 0.3s ease;
+        }
+
+        .forum-content.dark-mode ul {
+            border-color: #555;
+        }
+
+        .forum-content ul li {
+            transition: border-bottom 0.3s ease;
+            border-bottom: 1px solid #eee;
+            padding: 5px 0;
+        }
+
+        .forum-content.dark-mode ul li {
+            border-color: #777;
+        }
+
+        .forum-content button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .forum-content.dark-mode button {
+            background-color: #66b3ff;
+            color: #222;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="left-icons">
+            <button onclick="toggleDarkMode()"><i class="fas fa-moon"></i></button>
+            <button onclick="window.location.href='/inicio'"><i class="fas fa-home"></i></button>
+        </div>
+        <h1>EC</h1>
+        <div class="right-icons">
+            <button onclick="window.location.href='/perfil'"><i class="fas fa-user-circle"></i></button>
+            <button onclick="window.location.href='/criar-topico'"><i class="fas fa-plus-circle"></i></button>
+        </div>
+    </div>
+
+    <div class="forum-content">
+        <h2>Bem-vindo ao Fórum!</h2>
+        <p>Compartilhe suas dúvidas, ideias e participe das discussões.</p>
+
+        <div class="forum-suggestion" id="suggestion-1" data-url="/conteudo-sugestao-1">
+            <img src="https://i.imgur.com/jtLslQp.jpeg" alt="Aprendendo Juntos">
+            <p>Tem uma dúvida? Pergunte! Tem uma ideia? Compartilhe! Aqui todo mundo aprende junto.</p>
+        </div>
+
+        <div class="forum-suggestion" id="suggestion-2" data-url="/conteudo-sugestao-2">
+            <img src="https://i.imgur.com/xEObWwq.jpeg" alt="Espaço das Ideias">
+            <p>O Fórum é o espaço das ideias. Cada pergunta é uma porta aberta para o conhecimento.</p>
+        </div>
+
+        <div class="forum-suggestion" id="suggestion-3" data-url="/conteudo-sugestao-3">
+            <img src="https://i.imgur.com/ielPi84.jpeg" alt="Debates e Soluções">
+            <p>Debates, opiniões e soluções. Use o fórum para expressar, aprender e construir com os outros.</p>
+        </div>
+
+        <h3>Tópicos Recentes</h3>
+        <ul>
+            <li><a href="#" data-url="/topico-recente-1">Dúvida sobre a aula de matemática</a></li>
+            <li><a href="#" data-url="/topico-recente-2">Ideias para o projeto de ciências</a></li>
+            <li><a href="#" data-url="/topico-recente-3">Compartilhe suas dicas de estudo!</a></li>
+        </ul>
+
+        <button onclick="window.location.href='/novo-topico'">Criar Novo Tópico</button>
+    </div>
+
+    <nav class="bottom-navigation">
+        <div class="nav-item active" onclick="window.location.href='/forum'">
+            <i class="fas fa-comments"></i> <span>Fórum</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/exploracao'">
+            <i class="fas fa-compass"></i> <span>Exploração</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/chat'">
+            <i class="fas fa-envelope"></i> <span>Chat</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/aulas'">
+            <i class="fas fa-book"></i> <span>Aulas</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/comunidade'">
+            <i class="fas fa-users"></i> <span>Comunidade</span>
+        </div>
+    </nav>
+
+    <script>
+        let darkMode = localStorage.getItem('darkMode') === 'enabled';
+
+        function enableDarkMode() {
+            document.body.classList.add('dark-mode');
+            document.querySelectorAll('.top-bar').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.forum-content').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.forum-suggestion').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.bottom-navigation').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.add('dark-mode'));
+            localStorage.setItem('darkMode', 'enabled');
+        }
+
+        function disableDarkMode() {
+            document.body.classList.remove('dark-mode');
+            document.querySelectorAll('.top-bar').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.forum-content').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.forum-suggestion').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.bottom-navigation').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('dark-mode'));
+            localStorage.setItem('darkMode', null);
+        }
+
+        if (darkMode) {
+            enableDarkMode();
+        }
+
+        function toggleDarkMode() {
+            darkMode = !darkMode;
+            if (darkMode) {
+                enableDarkMode();
+            } else {
+                disableDarkMode();
+            }
+        }
+
+        // Redirecionamento para as sugestões
+        document.querySelectorAll('.forum-suggestion').forEach(suggestion => {
+            suggestion.addEventListener('click', function() {
+                const url = this.dataset.url;
+                if (url) {
+                    window.location.href = url;
+                }
+            });
+        });
+
+        // Redirecionamento para os tópicos recentes
+        document.querySelectorAll('.forum-content ul li a').forEach(topicLink => {
+            topicLink.addEventListener('click', function(event) {
+                event.preventDefault(); // Impede o comportamento padrão do link
+                const url = this.dataset.url;
+                if (url) {
+                    window.location.href = url;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

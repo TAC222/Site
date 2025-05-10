@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Chats</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f8f9fa;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode {
+            background-color: #333;
+            color: #f8f9fa;
+        }
+
+        .top-bar {
+            background-color: #007bff;
+            color: #fff;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .top-bar.dark-mode {
+            background-color: #222;
+        }
+
+        .top-bar .left-icons,
+        .top-bar .right-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .top-bar button {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .top-bar.dark-mode button {
+            color: #ccc;
+        }
+
+        .top-bar h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .chat-list-container {
+            flex-grow: 1;
+            padding: 10px;
+            overflow-y: auto;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .chat-list-container.dark-mode {
+            background-color: #333;
+            color: #f8f9fa;
+        }
+
+        .chat-list-container h2 {
+            color: #333;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .chat-list-container.dark-mode h2 {
+            color: #eee;
+        }
+
+        .chat-preview {
+            background-color: #fff;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .chat-preview:hover {
+            background-color: #e9ecef;
+        }
+
+        .chat-preview.dark-mode {
+            background-color: #444;
+            color: #eee;
+            box-shadow: 0 1px 2px rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-preview.dark-mode:hover {
+            background-color: #555;
+        }
+
+        .profile-picture {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 10px;
+        }
+
+        .chat-info {
+            flex-grow: 1;
+        }
+
+        .chat-info .username {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .chat-info.dark-mode .username {
+            color: #eee;
+        }
+
+        .chat-info .last-message {
+            color: #555;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            transition: color 0.3s ease;
+        }
+
+        .chat-info.dark-mode .last-message {
+            color: #ccc;
+        }
+
+        .chat-time {
+            font-size: 12px;
+            color: #777;
+            margin-left: auto;
+            transition: color 0.3s ease;
+        }
+
+        .chat-time.dark-mode {
+            color: #bbb;
+        }
+
+        .bottom-navigation {
+            background-color: #f0f0f0;
+            padding: 10px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #ddd;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .bottom-navigation.dark-mode {
+            background-color: #222;
+            border-top: 1px solid #555;
+        }
+
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            color: #555;
+            flex-grow: 1;
+            padding: 8px 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #007bff;
+        }
+
+        .nav-item.dark-mode {
+            color: #ccc;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .nav-item.active {
+            color: #007bff;
+        }
+
+        .nav-item.dark-mode.active {
+            color: #66b3ff;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="left-icons">
+            <button onclick="window.location.href='/configuracoes'"><i class="fas fa-cog"></i></button>
+            <button onclick="window.location.href='/inicio'"><i class="fas fa-home"></i></button>
+        </div>
+        <h1>Chats</h1>
+        <div class="right-icons">
+            <button onclick="window.location.href='/perfil'"><i class="fas fa-user-circle"></i></button>
+            <button onclick="window.location.href='/novo-chat'"><i class="fas fa-plus-circle"></i></button>
+            <button onclick="toggleDarkMode()"><i class="fas fa-moon"></i></button>
+        </div>
+    </div>
+
+    <div class="chat-list-container">
+        <h2>Meus Chats</h2>
+        <div class="chat-preview" onclick="window.location.href='/chat/ana'">
+            <img src="https://i.pravatar.cc/50?img=1" alt="Perfil de Ana" class="profile-picture">
+            <div class="chat-info">
+                <div class="username">Ana Silva</div>
+                <div class="last-message">Oi! Tudo bem com você?</div>
+            </div>
+            <div class="chat-time">16:35</div>
+        </div>
+
+        <div class="chat-preview" onclick="window.location.href='/chat/pedro'">
+            <img src="https://i.pravatar.cc/50?img=2" alt="Perfil de Pedro" class="profile-picture">
+            <div class="chat-info">
+                <div class="username">Pedro Alves</div>
+                <div class="last-message">Você já viu o prazo do trabalho de história?</div>
+            </div>
+            <div class="chat-time">Ontem</div>
+        </div>
+
+        <div class="chat-preview" onclick="window.location.href='/chat/grupo-biologia'">
+            <img src="https://via.placeholder.com/50/87CEEB/FFFFFF?Text=GB" alt="Grupo de Biologia" class="profile-picture">
+            <div class="chat-info">
+                <div class="username">Grupo de Biologia</div>
+                <div class="last-message">Alguém pode me ajudar com a análise do experimento?</div>
+            </div>
+            <div class="chat-time">2 dias</div>
+        </div>
+
+        <div class="chat-preview" onclick="window.location.href='/chat/professor-maria'">
+            <img src="https://i.pravatar.cc/50?img=10" alt="Perfil da Professora Maria" class="profile-picture">
+            <div class="chat-info">
+                <div class="username">Prof. Maria Oliveira</div>
+                <div class="last-message">Lembrem-se de entregar o relatório até sexta-feira.</div>
+            </div>
+            <div class="chat-time">Semana passada</div>
+        </div>
+
+        {/* More chat previews will go here */}
+    </div>
+
+    <nav class="bottom-navigation">
+        <div class="nav-item" onclick="window.location.href='/forum'">
+            <i class="fas fa-comments"></i> <span>Fórum</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/exploracao'">
+            <i class="fas fa-compass"></i> <span>Exploração</span>
+        </div>
+        <div class="nav-item active" onclick="window.location.href='/chat'">
+            <i class="fas fa-envelope"></i> <span>Chat</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/aulas'">
+            <i class="fas fa-book"></i> <span>Aulas</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='/comunidade'">
+            <i class="fas fa-users"></i> <span>Comunidade</span>
+        </div>
+    </nav>
+
+    <script>
+        let darkMode = localStorage.getItem('darkMode') === 'enabled';
+
+        function enableDarkMode() {
+            document.body.classList.add('dark-mode');
+            document.querySelectorAll('.top-bar').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.chat-list-container').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.chat-list-container h2').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.chat-preview').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.chat-info .username').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.chat-info .last-message').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.chat-time').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.bottom-navigation').forEach(el => el.classList.add('dark-mode'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.add('dark-mode'));
+            localStorage.setItem('darkMode', 'enabled');
+        }
+
+        function disableDarkMode() {
+            document.body.classList.remove('dark-mode');
+            document.querySelectorAll('.top-bar').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.chat-list-container').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.chat-list-container h2').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.chat-preview').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.chat-info .username').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.chat-info .last-message').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.chat-time').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.bottom-navigation').forEach(el => el.classList.remove('dark-mode'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('dark-mode'));
+            localStorage.setItem('darkMode', null);
+        }
+
+        if (darkMode) {
+            enableDarkMode();
+        }
+
+        function toggleDarkMode() {
+            darkMode = !darkMode;
+            if (darkMode) {
+                enableDarkMode();
+            } else {
+                disableDarkMode();
+            }
+        }
+    </script>
+</body>
+</html>
